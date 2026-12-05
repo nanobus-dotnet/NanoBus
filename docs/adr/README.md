@@ -2,12 +2,14 @@
 
 | ADR | Title | Status | Key Decision | Date |
 |-----|-------|--------|--------------|------|
-| [20261001-multiple-send-handlers](./20261001-multiple-send-handlers.md) | ADR-001: SendAsync Warns on Multiple Handlers | Accepted | Warn but send to first handler registered | 2026.10.01 |
-| [2026.10.02-source-generation](./2026.10.02-source-generation.md) | Source Generation for Handler Routing | Accepted | Compile-time handler discovery via `MessageHandlerExtensionsGenerator`; zero runtime reflection | 2026.10.02 |
-| [ADR-003](./ADR-003.md) | Notification-Driven Message Delivery Loop | Accepted | No polling; bounded channels; related [ADR-006](./ADR-006.md) | 2026.10.05 |
-| [ADR-004](./ADR-004.md) | DLQ with Exponential Backoff | Accepted | Exponential backoff (1s → 60s cap); 1s polling; ~100 max retries before discard | 2026.10.05 |
-| [ADR-005](./ADR-005.md) | Async/ValueTask in Hot Paths | Accepted | `PublishAsync`, `SendAsync`, `HandleAsync` return `ValueTask`; background loops return `Task` | 2026.10.05 |
-| [ADR-006](./ADR-006.md) | Bounded Channels (100 capacity) | Accepted | Per-type channels; 100-message default; backpressure via `WaitToWriteAsync`; related [ADR-003](./ADR-003.md)  | 2026.10.05 |
-| [ADR-008](./ADR-008.md) | At-Least-Once Delivery | Accepted | Use At-Least-Once delivery vs. Exactly-Once | 2026.10.05 |
-| [ADR-009](./ADR-009.md) | Four-Package Project Structure | Accepted | `Abstractions`, `Core`, `InMemoryTransport`, `DemoTransport` | 2026.10.11 |
-| [ADR-010](./ADR-010.md) | Source Generation From External Assemblies | Accepted | Publish NanoBus.Core as separate NuGet assembly (`NanoBusCore`) | 2026.10.19 |
+| [2026.10.01 - SendAsync Should Warn on Multiple Handlers](./2026.10.01-multiple-send-handlers.md) |SendAsync Should Warn on Multiple Handlers | Accepted | Warn but send to first handler registered | 2026.10.01 |
+| [2026.10.01 - Handler Lifetime Strategy (Scoped vs. Singleton)](./2026.10.01-scoped-handlers.md) | Handler Lifetime Strategy (Scoped vs. Singleton) | Accepted | Scoped handler lifetime; related ADR [2026.11.14 - Handler Lifetime Per Transport](./2026.11.14-handler-injection.md) | 2026.10.01 |
+| [2026.10.02 - Compile-Time Handler Routing via Source Generation](./2026.10.02-source-generation.md) | Source Generation for Handler Routing | Accepted | Compile-time handler discovery via `MessageHandlerExtensionsGenerator`; zero runtime reflection | 2026.10.02 |
+| [2026.10.05 - At-Least-Once Delivery vs. Exactly-Once](./2026.10.05-at-least-once-delivery.md) | At-Least-Once Delivery | Accepted | Use At-Least-Once delivery vs. Exactly-Once | 2026.10.05 |
+| [2026.10.05 - Bounded Channels with 100-Message Default Capacity](./2026.10.05-bounded-channels.md) | Bounded Channels (100 capacity) | Accepted | Per-type channels; 100-message default; backpressure via `WaitToWriteAsync`; related ADR [2026.10.05 - Notification-Driven Message Delivery Loop With No Polling](./2026.10.05-message-delivery.md) |
+| [2026.10.05 - DLQ with Exponential Backoff Retry Strategy](./2026.10.05-dlq-with-backoff.md) | DLQ with Exponential Backoff | Accepted | Exponential backoff (1s → 60s cap); 1s polling; ~100 max retries before discard | 2026.10.05 |
+| [2026.10.05 - Notification-Driven Message Delivery Loop With No Polling](./2026.10.05-message-delivery.md) | Notification-Driven Message Delivery Loop | Accepted | No polling; bounded channels; related [2026.10.05 - Bounded Channels with 100-Message Default Capacity](./2026.10.05-bounded-channels.md) | 2026.10.05 |
+| [2026.10.05 - Use ValueTask for PublishAsync / SendAsync](./2026.10.05-value-task.md) | Async/ValueTask in Hot Paths | Accepted | `PublishAsync`, `SendAsync`, `HandleAsync` return `ValueTask`; background loops return `Task` | 2026.10.05 |
+| [2026.10.11 - Restructure into Four Core NuGet Packages](./2026.10.11-four-package-projects.md) | Four-Package Project Structure | Accepted | `Abstractions`, `Core`, `InMemoryTransport`, `DemoTransport` | 2026.10.11 |
+| [2026.10.19 - Referencing Message Types and Handlers From External Assemblies](./2026.10.19-source-gen-assemblies.md) | Source Generation From External Assemblies | Accepted | Publish NanoBus.Core as separate NuGet assembly (`NanoBusCore`) | 2026.10.19 |
+| [2026.11.14 - Handler Lifetime Per Transport](./2026.11.14-handler-lifetime.md) | Each Transport Decides Handler Lifetime | Accepted | Each transport decides lifetime of handlers vs. Scoped for all; related ADR [2026.10.01 - Handler Lifetime Strategy (Scoped vs. Singleton)](./2026.10.01-scoped-handlers.md) | 2026.11.14 |
